@@ -1,0 +1,18 @@
+﻿# frontend
+frontend/node_modules/
+frontend/dist/
+
+# backend
+backend/target/
+backend/upload/
+
+# IDE
+.idea/
+.vscode/
+
+# logs
+*.log
+
+# system
+.DS_Store
+Thumbs.db

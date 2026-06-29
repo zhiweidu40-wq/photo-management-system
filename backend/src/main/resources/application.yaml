@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/photo?useSSL=false&serverTimezone=UTC
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+  type-aliases-package: com.dzw.ai.photo.pojo
+
+
+#deepseek 聊天配置
+deepseek:
+  api:
+    key: ${DEEPSEEK_API_KEY:}
+    url: "https://api.deepseek.com/chat/completions"
+    model: "deepseek-v4-flash"
+
+minio:
+  endpoint: "http://localhost:9000"
+  public-endpoint: "http://localhost:9000"
+  access-key: "minioadmin"
+  secret-key: "minioadmin"
+  bucket-name: "photo"

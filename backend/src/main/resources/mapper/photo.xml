@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dzw.ai.photo.mapper.photoMapper">
+    <select id="selectAllPhotosByUserId" resultType="photo">
+        select *
+        from photo
+        where user_id = #{userId}
+          and status = 1
+        order by create_time desc
+    </select>
+
+    <select id="selectPendingPhotos" resultType="photo">
+        select *
+        from photo
+        where status = 0
+        order by create_time desc
+    </select>
+
+    <select id="selectPhotoById" resultType="photo">
+        select *
+        from photo
+        where id = #{id}
+    </select>
+
+    <insert id="insertPhoto" parameterType="photo">
+        insert into photo
+        (user_id, photo_name, photo_url, photo_type, photo_size, status)
+        values
+        (#{userId}, #{photoName}, #{photoUrl}, #{photoType}, #{photoSize}, 0)
+    </insert>
+
+    <update id="approvePhoto">
+        update photo
+        set status = 1,
+            review_admin_id = #{adminId},
+            review_time = now(),
+            reject_reason = null
+        where id = #{id}
+    </update>
+
+    <update id="rejectPhoto">
+        update photo
+        set status = 2,
+            review_admin_id = #{adminId},
+            review_time = now(),
+            reject_reason = #{rejectReason}
+        where id = #{id}
+    </update>
+
+    <delete id="deletePhoto">
+        delete from photo
+        where id = #{id}
+    </delete>
+</mapper>
